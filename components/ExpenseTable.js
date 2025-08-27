@@ -19,14 +19,16 @@ const style = {
 function ExpenseTable() {
       const [open, setOpen] = React.useState(false);
       const[search,setSearch]=useState("")
+      const[editExpenseObj,setEditExpenseObj]=useState()
   const handleOpen = (exp) => {
-    console.log(exp)
+    setEditExpenseObj(exp)
     setOpen(true)
 };
   const handleClose = () => setOpen(false);
  const {expenseData,setExpenseData}=useData()
   const handleEdit=()=>{
 expenseData
+
   }
   const handleDelete=(id)=>{
     const data=[...expenseData]
@@ -52,7 +54,7 @@ const handleSearch=(e)=>{
         aria-describedby="modal-modal-descriptio"
       >
         <Box sx={style}>
-          <EditExpense/>
+          <EditExpense expense={editExpenseObj}/>
         </Box>
       </Modal>
       <div>

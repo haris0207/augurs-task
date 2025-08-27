@@ -2,17 +2,18 @@
 import React, { useState } from 'react'
 import useData from '../context/useContext'
 
-function EditExpense() {
+function EditExpense({expense}) {
   
-     const[expenseName,setExpenseName]=useState("")
-    const[expenseAmount,setExpenseAmount]=useState()
-    const[date,setdate]=useState()
+     const[expenseName,setExpenseName]=useState(expense.expenseName)
+    const[expenseAmount,setExpenseAmount]=useState(expense.expenseAmount)
+    const[date,setdate]=useState(expense.date)
     const{expenseData, setExpenseData}=useData()
    const handleSubmit=()=>{
      const data=[...expenseData]
+     const filter= data.filter((el=>el.expenseName!==expense.expenseName))
     console.log(expenseName,expenseAmount,date)
-    data.push({...data,expenseName,expenseAmount,date})
-    setExpenseData(data)
+    filter.push({...data,expenseName,expenseAmount,date})
+    setExpenseData(filter)
     console.log(expenseData)
    }
   return (
